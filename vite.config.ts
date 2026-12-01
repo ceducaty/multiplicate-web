@@ -27,7 +27,34 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'herramienta-route-rewrite',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (req.url === '/herramienta' || req.url?.startsWith('/herramienta?')) {
+              req.url = req.url.replace(/^\/herramienta/, '/herramienta/index.html');
+            }
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (req.url === '/herramienta' || req.url?.startsWith('/herramienta?')) {
+              req.url = req.url.replace(/^\/herramienta/, '/herramienta/index.html');
+            }
+            next();
+          });
+        },
+      },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          herramienta: path.resolve(__dirname, 'herramienta/index.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
